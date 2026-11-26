@@ -2,9 +2,15 @@
 
 ## Database setup
 
-The app uses PostgreSQL. Install and start PostgreSQL, then set `DB_USERNAME`
-and `DB_PASSWORD` in your shell or local environment manager. The username
-defaults to `postgres`; `DB_HOST` defaults to `localhost`.
+The app uses PostgreSQL. In development and test, Rails loads the matching
+`.env.development` or `.env.test` file automatically. Copy the corresponding
+`.env.*.example` file and adjust the PostgreSQL connection settings for your
+machine. Keep the actual `.env` files local; they are git-ignored.
+
+Production connection settings are supplied through deployment environment
+variables: set `DB_NAME`, `DB_HOST`, and `DB_USERNAME` in the `env.clear`
+section of `config/deploy.yml`, and provide `DB_PASSWORD` through Kamal secrets.
+The database role must be allowed to create databases for the initial setup.
 
 Prepare the development database and apply migrations with:
 

@@ -1,8 +1,8 @@
 # Name of your application. Used to uniquely configure containers.
-service: test_app
+service: my_apartment
 
 # Name of the container image (use your-user/app-name on external registries).
-image: test_app
+image: my_apartment
 
 # Deploy to these servers.
 servers:
@@ -52,8 +52,10 @@ env:
     # Set number of cores available to the application on each server (default: 1).
     # WEB_CONCURRENCY: 2
 
-    # Set this to the PostgreSQL server host.
+    # PostgreSQL connection settings
+    # DB_NAME: my_apartment_production
     # DB_HOST: 192.168.0.2
+    # DB_USERNAME: my_apartment
 
     # Log everything from Rails
     # RAILS_LOG_LEVEL: debug
@@ -69,7 +71,7 @@ aliases:
 # Use a persistent storage volume for local Active Storage files.
 # Recommended to change this to a mounted volume path that is backed up off server.
 volumes:
-  - "test_app_storage:/rails/storage"
+  - "my_apartment_storage:/rails/storage"
 
 # Bridge fingerprinted assets, like JS and CSS, between versions to avoid
 # hitting 404 on in-flight requests. Combines all files from new and old

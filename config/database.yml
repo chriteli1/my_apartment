@@ -8,25 +8,25 @@ default: &default
 
 development:
   <<: *default
-  database: test_app_development
+  database: <%= ENV.fetch("DB_NAME", "my_apartment_development") %>
 
 test:
   <<: *default
-  database: test_app_test
+  database: <%= ENV.fetch("DB_NAME", "my_apartment_test") %>
 
 production:
   primary:
     <<: *default
-    database: test_app_production
+    database: <%= ENV.fetch("DB_NAME", "my_apartment_production") %>
   cache:
     <<: *default
-    database: test_app_production_cache
+    database: my_apartment_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *default
-    database: test_app_production_queue
+    database: my_apartment_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *default
-    database: test_app_production_cable
+    database: my_apartment_production_cable
     migrations_paths: db/cable_migrate
