@@ -20,3 +20,16 @@ bin/rails db:prepare
 
 The existing SQLite database file in `storage/` is not automatically copied to
 PostgreSQL.
+
+## Tests
+
+The project uses RSpec. Run the suite with:
+
+```sh
+bundle exec rspec
+```
+
+## SaaS implementation
+
+The technical implementation plan and milestone checklist are maintained in
+[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
