@@ -3,6 +3,7 @@
 ## Status
 
 - [x] RSpec test framework configured
+- [x] PostgreSQL configured for development and test
 - [ ] Customer discovery and MVP scope validated
 - [ ] Multi-tenant foundation
 - [ ] Authentication and authorization
@@ -29,11 +30,13 @@ statements, and giving residents access to building financial information.
 - Active Record
 - bcrypt password authentication
 - Solid Cache, Queue, and Cable
-- RSpec and Rails fixtures
+- RSpec, Capybara, and Selenium WebDriver
 - Kamal deployment configuration
 
-The only application table currently present is `users`. Authentication and
-tenant-domain tables remain to be implemented.
+The application currently has `users`, `offices`, and `office_memberships`
+tables. Password hashing is configured with `has_secure_password`, but login
+sessions, office selection, and the building-management domain are not yet
+implemented.
 
 ## Architecture
 
@@ -82,8 +85,11 @@ User
 OfficeMembership
   belongs_to Office
   belongs_to User
-  enum role: office_admin, manager, accountant, resident
+  enum role: office_admin, manager, accountant
 ```
+
+`OfficeMembership` is for office staff only. Residents receive access through
+their apartment relationships, not an office staff membership.
 
 #### Initial tables
 
@@ -407,8 +413,8 @@ for application behavior.
 
 ### M1 - Foundation
 
-- [ ] Configure development and test PostgreSQL connections
-- [ ] Add office, membership, and role models
+- [x] Configure development and test PostgreSQL connections
+- [x] Add office, membership, and role models
 - [ ] Implement authentication and password reset
 - [ ] Establish `Current.office` tenant scoping
 - [ ] Add authorization policies

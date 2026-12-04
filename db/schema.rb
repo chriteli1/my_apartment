@@ -10,9 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_121806) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_130355) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "office_memberships", force: :cascade do |t|
+    t.bigint "office_id", null: false
+    t.bigint "user_id", null: false
+    t.string "role", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["office_id", "user_id"], name: "index_office_memberships_on_office_id_and_user_id", unique: true
+    t.index ["office_id"], name: "index_office_memberships_on_office_id"
+    t.index ["user_id"], name: "index_office_memberships_on_user_id"
+    t.check_constraint "role::text = ANY (ARRAY['office_admin'::character varying, 'manager'::character varying, 'accountant'::character varying]::text[])", name: "office_memberships_role_check"
+  end
+
+  create_table "offices", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "username"
@@ -21,4 +39,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_121806) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "office_memberships", "offices"
+  add_foreign_key "office_memberships", "users"
 end
