@@ -1,7 +1,39 @@
 class ApplicationController < ActionController::Base
+  before_action :authenticate_user!
+  before_action :set_current_office
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  private
+
+  def authenticate_user!
+    Current.user = User.find_by(id: session[:user_id])
+    return if Current.user
+
+    redirect_to new_session_path, alert: "Please sign in to continue."
+  end
+
+  def set_current_office
+    memberships = Current.user.office_memberships.includes(:office)
+    membership = memberships.find_by(office_id: session[:office_id])
+
+    if membership.nil? && memberships.one?
+      membership = memberships.first
+      session[:office_id] = membership.office_id
+    end
+
+    if membership
+      Current.office_membership = membership
+      Current.office = membership.office
+    elsif memberships.many?
+      redirect_to new_office_selection_path
+    else
+      reset_session
+      redirect_to new_session_path, alert: "Your account has no office access."
+    end
+  end
 end

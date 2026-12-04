@@ -60,6 +60,12 @@ This may be revisited before a larger release.
 
 Implement Rails session authentication using `has_secure_password`.
 
+Current implementation provides staff email/password sign-in, sign-out, session
+rotation on sign-in, and office selection for users with multiple memberships.
+Accounts without an office membership cannot sign in yet; resident authentication
+will be added alongside apartment-resident relationships. Password reset remains
+to be implemented.
+
 Planned additions:
 
 - Unique, case-insensitive user email
@@ -415,8 +421,9 @@ for application behavior.
 
 - [x] Configure development and test PostgreSQL connections
 - [x] Add office, membership, and role models
-- [ ] Implement authentication and password reset
-- [ ] Establish `Current.office` tenant scoping
+- [x] Implement staff sign-in and sign-out
+- [ ] Implement password reset
+- [x] Establish `Current.office` tenant context and office switching
 - [ ] Add authorization policies
 - [ ] Add cross-office isolation tests
 

@@ -1,0 +1,20 @@
+<% content_for :title, "Select an office" %>
+
+<main>
+  <h1>Select an office</h1>
+
+  <% if alert %>
+    <p role="alert"><%= alert %></p>
+  <% end %>
+
+  <%= form_with url: office_selection_path do |form| %>
+    <% @office_memberships.each do |membership| %>
+      <div>
+        <%= form.radio_button :office_membership_id, membership.id, required: true %>
+        <%= form.label :office_membership_id, membership.office.name, value: membership.id %>
+      </div>
+    <% end %>
+
+    <%= form.submit "Continue" %>
+  <% end %>
+</main>
