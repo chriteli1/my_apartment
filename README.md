@@ -1,39 +1,47 @@
-# README
+# Building Management Platform
 
-## Database setup
+A web application for professional building-management offices in Greece. It is
+intended to help offices manage apartment buildings, organize shared expenses,
+track payments, and communicate with residents from one place.
 
-The app uses PostgreSQL. In development and test, Rails loads the matching
-`.env.development` or `.env.test` file automatically. Copy the corresponding
-`.env.*.example` file and adjust the PostgreSQL connection settings for your
-machine. Keep the actual `.env` files local; they are git-ignored.
+The project is being built in stages. The current version provides office staff
+accounts and basic building management; resident and financial workflows are
+planned, not yet available.
 
-Production connection settings are supplied through deployment environment
-variables: set `DB_NAME`, `DB_HOST`, and `DB_USERNAME` in the `env.clear`
-section of `config/deploy.yml`, and provide `DB_PASSWORD` through Kamal secrets.
-The database role must be allowed to create databases for the initial setup.
+## Who it is for
 
-Prepare the development database and apply migrations with:
+- **Building-management offices** are the primary customers. Each office has its
+  own workspace and manages its own buildings.
+- **Office staff** sign in through an office membership. Administrators and
+  managers can add and edit buildings; accountants can view them.
+- **Residents and property owners** are planned users. They do not yet have
+  resident accounts or apartment access in the application.
 
-```sh
-bin/rails db:prepare
-```
+A staff member may belong to more than one office and select which office to
+work in after signing in.
 
-The existing SQLite database file in `storage/` is not automatically copied to
-PostgreSQL.
+## Current user flow
 
-## Tests
+1. An office staff member signs in with their email and password.
+2. If they belong to multiple offices, they choose the office to work in.
+3. The dashboard shows the selected office and links to its buildings.
+4. An office administrator or manager can add a building and edit its name and
+   address details. Accountants can view the building list and details.
+5. Staff can request a password reset if they cannot sign in.
 
-The project uses RSpec. Run the suite with:
+There is not yet a public signup flow. Development accounts are created locally
+for testing; production onboarding and staff invitations are future work.
 
-```sh
-bundle exec rspec
-```
+## Planned capabilities
 
-In development, outbound emails are written to `tmp/mails` so password-reset
-messages can be inspected without configuring SMTP. Configure a real mail
-delivery provider before deploying.
+The MVP roadmap includes:
 
-## SaaS implementation
+- Managing apartments, owners, tenants, and access permissions
+- Recording shared expenses and allocating them by ownership shares (`χιλιοστά`)
+- Tracking payments, balances, and outstanding amounts
+- Generating monthly expense statements
+- Giving residents access to their statements and building announcements
 
-The technical implementation plan and milestone checklist are maintained in
-[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Online payments, invoice OCR, SMS notifications, and advanced maintenance
+management are later possibilities. See the [implementation plan](IMPLEMENTATION_PLAN.md)
+for the technical design, milestones, and current checklist.
