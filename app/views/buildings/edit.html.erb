@@ -1,0 +1,6 @@
+<% content_for :title, "Edit #{@building.name}" %>
+
+<main>
+  <h1>Edit building</h1>
+  <%= render "form", building: @building, submit_label: "Save changes" %>
+</main>

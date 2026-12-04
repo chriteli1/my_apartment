@@ -18,4 +18,43 @@ RSpec.describe User, type: :model do
       expect(user.authenticate("incorrect")).to be(false)
     end
   end
+
+  it "invalidates password-reset tokens when the password changes" do
+    user = User.create!(
+      username: "test-user",
+      email: "test@example.com",
+      password: "password"
+    )
+    token = user.generate_token_for(:password_reset)
+
+    user.update!(password: "a-new-long-password")
+
+    expect(User.find_by_token_for(:password_reset, token)).to be_nil
+  end
+
+  it "does not embed the password digest in a reset token" do
+    user = User.create!(
+      username: "test-user",
+      email: "test@example.com",
+      password: "password"
+    )
+
+    expect(user.generate_token_for(:password_reset)).not_to include(user.password_digest)
+  end
+
+  it "normalizes and requires a unique email address" do
+    User.create!(
+      username: "first-user",
+      email: "  STAFF@example.test ",
+      password: "password"
+    )
+    duplicate = User.new(
+      username: "second-user",
+      email: "staff@EXAMPLE.test",
+      password: "password"
+    )
+
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:email]).to include("has already been taken")
+  end
 end

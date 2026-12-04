@@ -4,5 +4,10 @@
   <h1><%= Current.office.name %></h1>
   <p>Signed in as <%= Current.user.email %></p>
 
+  <p><%= link_to "Buildings", buildings_path %></p>
+  <% if @can_manage_buildings %>
+    <p><%= link_to "Add a building", new_building_path %></p>
+  <% end %>
+
   <%= button_to "Sign out", session_path, method: :delete %>
 </main>

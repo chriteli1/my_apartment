@@ -5,8 +5,8 @@
 - [x] RSpec test framework configured
 - [x] PostgreSQL configured for development and test
 - [ ] Customer discovery and MVP scope validated
-- [ ] Multi-tenant foundation
-- [ ] Authentication and authorization
+- [x] Multi-tenant foundation
+- [x] Authentication and authorization
 - [ ] Building, apartment, owner, and tenant management
 - [ ] Expense allocation and balance tracking
 - [ ] PDF statements
@@ -33,10 +33,11 @@ statements, and giving residents access to building financial information.
 - RSpec, Capybara, and Selenium WebDriver
 - Kamal deployment configuration
 
-The application currently has `users`, `offices`, and `office_memberships`
-tables. Password hashing is configured with `has_secure_password`, but login
-sessions, office selection, and the building-management domain are not yet
-implemented.
+The application currently has `users`, `offices`, `office_memberships`, and
+`buildings` tables. Staff authentication uses Rails sessions and
+`has_secure_password`; office context is selected from the user's office
+memberships. Password reset uses expiring signed tokens and invalidates existing
+sessions after a password change.
 
 ## Architecture
 
@@ -61,20 +62,15 @@ This may be revisited before a larger release.
 Implement Rails session authentication using `has_secure_password`.
 
 Current implementation provides staff email/password sign-in, sign-out, session
-rotation on sign-in, and office selection for users with multiple memberships.
-Accounts without an office membership cannot sign in yet; resident authentication
-will be added alongside apartment-resident relationships. Password reset remains
-to be implemented.
+rotation on sign-in, office selection for users with multiple memberships, and
+password reset with expiring signed tokens. Accounts without an office membership
+cannot sign in yet; resident authentication will be added alongside
+apartment-resident relationships.
 
 Planned additions:
 
-- Unique, case-insensitive user email
 - Email confirmation
-- Password reset
-- Session invalidation after password changes
-- CSRF protection
-- Secure signed cookies
-- Account membership rather than user-to-office assumptions
+- Production password-reset email delivery configuration
 
 ## Domain Plan
 
@@ -421,22 +417,31 @@ for application behavior.
 
 - [x] Configure development and test PostgreSQL connections
 - [x] Add office, membership, and role models
+- [x] Require unique, case-insensitive user emails
 - [x] Implement staff sign-in and sign-out
-- [ ] Implement password reset
+- [x] Implement password reset and invalidate sessions after reset
 - [x] Establish `Current.office` tenant context and office switching
-- [ ] Add authorization policies
-- [ ] Add cross-office isolation tests
+- [x] Add building-management authorization policy
+- [x] Add cross-office isolation tests for building reads and updates
+- [x] Verify office selection cannot switch to an unrelated office
+- [x] Rate-limit sign-in and password-reset requests
 
-**Acceptance:** An authenticated office administrator can manage only their office.
+**Acceptance:** Authenticated users can access only their office's buildings.
+Building creation and changes are restricted to office administrators and
+managers. Invalid password-reset requests do not reveal whether an account
+exists. Password-reset links expire and a successful reset invalidates prior
+sessions.
 
 ### M2 - Buildings and Apartments
 
-- [ ] Create building migration and model
+- [x] Create building migration and model
+- [x] Build office-scoped building list, detail, create, and edit screens
+- [x] Add building model and request specs, including cross-office access checks
 - [ ] Create apartment migration and model
 - [ ] Add owner and tenant models
 - [ ] Implement ownership percentages
-- [ ] Build building, apartment, owner, and tenant screens
-- [ ] Add model and integration coverage
+- [ ] Build apartment, owner, and tenant screens
+- [ ] Add apartment and ownership model and integration coverage
 
 **Acceptance:** A building can contain apartments whose ownership totals 1000.
 
@@ -477,6 +482,7 @@ cents sum to the original expense amount.
 ### M6 - Pilot Readiness
 
 - [ ] Add pilot seed/import tooling
+- [ ] Configure production email delivery and verify password-reset messages
 - [ ] Complete responsive UI pass
 - [ ] Run full test, security, lint, and audit commands
 - [ ] Prepare Kamal environment variables and secrets

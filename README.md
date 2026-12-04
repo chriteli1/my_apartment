@@ -29,6 +29,10 @@ The project uses RSpec. Run the suite with:
 bundle exec rspec
 ```
 
+In development, outbound emails are written to `tmp/mails` so password-reset
+messages can be inspected without configuring SMTP. Configure a real mail
+delivery provider before deploying.
+
 ## SaaS implementation
 
 The technical implementation plan and milestone checklist are maintained in

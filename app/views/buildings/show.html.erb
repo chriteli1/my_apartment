@@ -1,0 +1,14 @@
+<% content_for :title, @building.name %>
+
+<main>
+  <h1><%= @building.name %></h1>
+  <address>
+    <%= @building.address %><br>
+    <%= [@building.postal_code, @building.city].compact_blank.join(" ") %>
+  </address>
+
+  <% if OfficePolicy.new(Current.office_membership).manage_buildings? %>
+    <%= link_to "Edit building", edit_building_path(@building) %>
+  <% end %>
+  <%= link_to "Back to buildings", buildings_path %>
+</main>

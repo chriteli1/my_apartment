@@ -1,6 +1,9 @@
 class SessionsController < ApplicationController
   skip_before_action :authenticate_user!
   skip_before_action :set_current_office
+  rate_limit to: 10, within: 3.minutes, only: :create,
+    by: -> { request.remote_ip },
+    with: -> { head :too_many_requests }
 
   def new
   end
@@ -19,6 +22,7 @@ class SessionsController < ApplicationController
 
     reset_session
     session[:user_id] = user.id
+    session[:password_digest] = user.password_digest
 
     if memberships.one?
       session[:office_id] = memberships.first.office_id

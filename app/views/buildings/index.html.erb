@@ -1,0 +1,19 @@
+<% content_for :title, "Buildings" %>
+
+<main>
+  <h1>Buildings</h1>
+
+  <% if @buildings.any? %>
+    <ul>
+      <% @buildings.each do |building| %>
+        <li><%= link_to building.name, building_path(building) %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No buildings yet.</p>
+  <% end %>
+
+  <% if OfficePolicy.new(Current.office_membership).manage_buildings? %>
+    <%= link_to "Add a building", new_building_path %>
+  <% end %>
+</main>

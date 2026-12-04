@@ -11,9 +11,15 @@ class ApplicationController < ActionController::Base
   private
 
   def authenticate_user!
-    Current.user = User.find_by(id: session[:user_id])
-    return if Current.user
+    user = User.find_by(id: session[:user_id])
+    session_digest = session[:password_digest].to_s
+    if user && session_digest.present? && user.password_digest.present? &&
+        ActiveSupport::SecurityUtils.secure_compare(session_digest, user.password_digest)
+      Current.user = user
+      return
+    end
 
+    reset_session
     redirect_to new_session_path, alert: "Please sign in to continue."
   end
 

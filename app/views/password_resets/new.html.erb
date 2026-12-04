@@ -1,0 +1,18 @@
+<% content_for :title, "Reset your password" %>
+
+<main>
+  <h1>Reset your password</h1>
+
+  <% if alert %>
+    <p role="alert"><%= alert %></p>
+  <% end %>
+
+  <%= form_with url: password_reset_path do |form| %>
+    <div>
+      <%= form.label :email %>
+      <%= form.email_field :email, required: true, autocomplete: "email" %>
+    </div>
+
+    <%= form.submit "Send reset instructions" %>
+  <% end %>
+</main>
