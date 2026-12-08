@@ -64,10 +64,14 @@ Implement Rails session authentication using `has_secure_password`.
 
 Current implementation provides staff email/password sign-in, sign-out, session
 rotation on sign-in, office selection for users with multiple memberships, and
-password reset with expiring signed tokens. Office staff create resident accounts by assigning an email address to an
-apartment. New residents receive an invitation to set their password. Residents
-can then sign in and access only their assigned apartments; apartment
-relationships do not grant office staff roles.
+password reset with expiring signed tokens. Office staff create resident
+accounts by assigning an email address to an apartment. New residents receive
+an invitation to set their password. Residents can then sign in and access only
+their assigned apartments; apartment relationships do not grant office staff
+roles.
+
+Development email uses MailCatcher at SMTP `127.0.0.1:1025` with its web UI at
+`http://127.0.0.1:1080`. Production email delivery remains to be configured.
 
 Planned additions:
 

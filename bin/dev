@@ -1,2 +1,18 @@
 #!/usr/bin/env ruby
+
+require "net/http"
+
+def mailcatcher_running?
+  response = Net::HTTP.start("127.0.0.1", 1080, open_timeout: 1, read_timeout: 1) do |http|
+    http.get("/")
+  end
+  response.is_a?(Net::HTTPSuccess) && response.body.include?("<title>MailCatcher</title>")
+rescue Errno::ECONNREFUSED, Net::OpenTimeout, Net::ReadTimeout
+  false
+end
+
+unless mailcatcher_running?
+  abort "Could not start MailCatcher." unless system("bundle", "exec", "mailcatcher")
+end
+
 exec "./bin/rails", "server", *ARGV
