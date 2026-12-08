@@ -3,6 +3,9 @@ class OfficeSelectionsController < ApplicationController
 
   def new
     @office_memberships = Current.user.office_memberships.includes(:office)
+    return unless @office_memberships.empty? && Current.user.resident_apartments.exists?
+
+    redirect_to resident_apartments_path
   end
 
   def create

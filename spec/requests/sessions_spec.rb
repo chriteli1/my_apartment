@@ -45,14 +45,29 @@ RSpec.describe "Sessions", type: :request do
       expect(response.body).to include("Email or password is incorrect.")
     end
 
-    it "rejects a user without an office membership" do
+    it "rejects a user without office or apartment access" do
       user = create_user
 
       post session_path, params: { email: user.email, password: "password" }
 
       expect(response).to redirect_to(new_session_path)
       follow_redirect!
-      expect(response.body).to include("Your account has no office access.")
+      expect(response.body).to include("Your account has no office or apartment access.")
+    end
+
+    it "signs in a resident without an office membership" do
+      resident = create_user(email: "resident@example.com")
+      building = Office.create!(name: "North Management").buildings.create!(name: "Oak House")
+      apartment = building.apartments.create!(unit_number: "1A", resident: resident)
+
+      post session_path, params: { email: resident.email, password: "password" }
+
+      expect(response).to redirect_to(resident_apartments_path)
+      follow_redirect!
+      expect(response.body).to include("Oak House", "1A")
+
+      get resident_apartment_path(apartment)
+      expect(response).to have_http_status(:ok)
     end
   end
 

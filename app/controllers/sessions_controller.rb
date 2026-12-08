@@ -16,15 +16,19 @@ class SessionsController < ApplicationController
     end
 
     memberships = user.office_memberships
-    if memberships.empty?
-      return redirect_to new_session_path, alert: "Your account has no office access."
+    resident_access = user.resident_apartments.exists?
+    if memberships.empty? && !resident_access
+      return redirect_to new_session_path,
+        alert: "Your account has no office or apartment access."
     end
 
     reset_session
     session[:user_id] = user.id
     session[:password_digest] = user.password_digest
 
-    if memberships.one?
+    if memberships.empty?
+      redirect_to resident_apartments_path
+    elsif memberships.one?
       session[:office_id] = memberships.first.office_id
       redirect_to root_path
     else

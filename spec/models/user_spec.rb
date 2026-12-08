@@ -57,4 +57,11 @@ RSpec.describe User, type: :model do
     expect(duplicate).not_to be_valid
     expect(duplicate.errors[:email]).to include("has already been taken")
   end
+
+  it "rejects an invalid email address" do
+    user = User.new(email: "not-an-email", password: "password")
+
+    expect(user).not_to be_valid
+    expect(user.errors[:email]).to include("is invalid")
+  end
 end

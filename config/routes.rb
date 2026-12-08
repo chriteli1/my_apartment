@@ -4,7 +4,12 @@ Rails.application.routes.draw do
   resource :session, only: %i[new create destroy]
   resource :office_selection, only: %i[new create]
   resource :password_reset, only: %i[new create edit update]
-  resources :buildings, except: :destroy
+  resources :buildings, except: :destroy do
+    resources :apartments, except: %i[index show destroy]
+  end
+  namespace :resident do
+    resources :apartments, only: %i[index show]
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

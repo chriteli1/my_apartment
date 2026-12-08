@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_110202) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "apartments", force: :cascade do |t|
+    t.bigint "building_id", null: false
+    t.bigint "resident_id", null: false
+    t.string "unit_number", null: false
+    t.integer "floor"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["building_id", "unit_number"], name: "index_apartments_on_building_id_and_unit_number", unique: true
+    t.index ["building_id"], name: "index_apartments_on_building_id"
+    t.index ["resident_id"], name: "index_apartments_on_resident_id"
+  end
 
   create_table "buildings", force: :cascade do |t|
     t.bigint "office_id", null: false
@@ -52,6 +65,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_150000) do
     t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
   end
 
+  add_foreign_key "apartments", "buildings"
+  add_foreign_key "apartments", "users", column: "resident_id"
   add_foreign_key "buildings", "offices"
   add_foreign_key "office_memberships", "offices"
   add_foreign_key "office_memberships", "users"

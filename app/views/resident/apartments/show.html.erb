@@ -1,0 +1,20 @@
+<% content_for :title, "Apartment #{@apartment.unit_number}" %>
+
+<main>
+  <h1>Apartment <%= @apartment.unit_number %></h1>
+  <h2><%= @apartment.building.name %></h2>
+  <p>Management office: <%= @apartment.building.office.name %></p>
+  <address>
+    <%= @apartment.building.address %><br>
+    <%= [@apartment.building.postal_code, @apartment.building.city].compact_blank.join(" ") %>
+  </address>
+  <% if @apartment.floor.present? %>
+    <p>Floor: <%= @apartment.floor %></p>
+  <% end %>
+  <% if @apartment.description.present? %>
+    <p><%= @apartment.description %></p>
+  <% end %>
+
+  <%= link_to "Back to my apartments", resident_apartments_path %>
+  <%= button_to "Sign out", session_path, method: :delete %>
+</main>

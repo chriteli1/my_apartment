@@ -9,10 +9,13 @@ class User < ApplicationRecord
 
   has_many :office_memberships, dependent: :destroy
   has_many :offices, through: :office_memberships
+  has_many :resident_apartments, class_name: "Apartment", foreign_key: :resident_id,
+    inverse_of: :resident, dependent: :restrict_with_error
 
   before_validation :normalize_email
 
   validates :email, presence: true, uniqueness: { case_sensitive: false }
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
 
   private
 

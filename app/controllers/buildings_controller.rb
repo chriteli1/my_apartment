@@ -8,6 +8,7 @@ class BuildingsController < ApplicationController
   end
 
   def show
+    @apartments = @building.apartments.includes(:resident).order(:unit_number)
   end
 
   def new

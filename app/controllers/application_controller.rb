@@ -25,6 +25,14 @@ class ApplicationController < ActionController::Base
 
   def set_current_office
     memberships = Current.user.office_memberships.includes(:office)
+    if memberships.none?
+      return if Current.user.resident_apartments.exists?
+
+      reset_session
+      redirect_to new_session_path, alert: "Your account has no office or apartment access."
+      return
+    end
+
     membership = memberships.find_by(office_id: session[:office_id])
 
     if membership.nil? && memberships.one?
@@ -39,7 +47,7 @@ class ApplicationController < ActionController::Base
       redirect_to new_office_selection_path
     else
       reset_session
-      redirect_to new_session_path, alert: "Your account has no office access."
+      redirect_to new_session_path, alert: "Your account has no office or apartment access."
     end
   end
 end

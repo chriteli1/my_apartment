@@ -8,6 +8,9 @@
   <% if @can_manage_buildings %>
     <p><%= link_to "Add a building", new_building_path %></p>
   <% end %>
+  <% if @has_resident_apartments %>
+    <p><%= link_to "My apartments", resident_apartments_path %></p>
+  <% end %>
 
   <%= button_to "Sign out", session_path, method: :delete %>
 </main>

@@ -9,6 +9,22 @@
 
   <% if OfficePolicy.new(Current.office_membership).manage_buildings? %>
     <%= link_to "Edit building", edit_building_path(@building) %>
+    <%= link_to "Add apartment", new_building_apartment_path(@building) %>
   <% end %>
+
+  <h2>Apartments</h2>
+  <% if @apartments.any? %>
+    <ul>
+      <% @apartments.each do |apartment| %>
+        <li>
+          <%= link_to apartment.unit_number, edit_building_apartment_path(@building, apartment) %>
+          — <%= apartment.resident.email %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No apartments yet.</p>
+  <% end %>
+
   <%= link_to "Back to buildings", buildings_path %>
 </main>

@@ -1,0 +1,20 @@
+<% content_for :title, "My apartments" %>
+
+<main>
+  <h1>My apartments</h1>
+
+  <% if @apartments.any? %>
+    <ul>
+      <% @apartments.each do |apartment| %>
+        <li>
+          <%= link_to "#{apartment.building.name} — #{apartment.unit_number}",
+            resident_apartment_path(apartment) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No apartments are currently assigned to your account.</p>
+  <% end %>
+
+  <%= button_to "Sign out", session_path, method: :delete %>
+</main>

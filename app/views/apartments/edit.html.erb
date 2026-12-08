@@ -1,0 +1,7 @@
+<% content_for :title, "Edit apartment" %>
+
+<main>
+  <h1>Edit apartment <%= @apartment.unit_number %></h1>
+  <%= render "form" %>
+  <%= link_to "Back to building", building_path(@building) %>
+</main>
